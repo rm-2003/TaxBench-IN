@@ -40,6 +40,7 @@ tax_calculator.py              Ground-truth tax engine
 calculator_tests/              Unit tests for the engine (one rule or edge case each)
 tests/
   generate_test_cases.py       Dataset generator (archetypes + pairwise covering arrays)
+  downstream_consistency.py    Checks if models compute the last steps correctly on their own numbers
   generated/                   AY2026-Bench: input_0001.json ... input_0569.json
   run_generated_tests.py       Checks every stored answer key against the engine
   check_invariants.py          Answer-key consistency checks that need no oracle
