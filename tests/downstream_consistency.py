@@ -8,13 +8,10 @@ For every parsed zero-shot answer, this checks two things about the final tax fi
     right or wrong, so they measure the arithmetic of the last steps only.
   * answer key: the model's Total Tax Liability matches the ground truth.
 
-All checks use the benchmark's usual 0.01-rupee tolerance, so a model that rounds
-cess to whole rupees counts as inconsistent.
+All checks use the benchmark's usual 0.01-rupee tolerance.
 
 Usage (from the repo root):
     python3 tests/downstream_consistency.py
-Writes tests/evaluation_results/downstream_consistency.csv and
-docs/figures/downstream_consistency.png.
 """
 
 import csv
