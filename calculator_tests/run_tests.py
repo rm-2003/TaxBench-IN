@@ -332,6 +332,30 @@ TESTS = [
             ("Deductions.Total Deductions", 100000),
         ],
     },
+    {
+        "name": "Test 35 — Unused basic exemption absorbs special-rate gains",
+        "input": "test35_basic_exemption_absorbs_special_gains.json",
+        "checks": [
+            # Total income 2,19,500 is all special-rate gains, below the 2,50,000
+            # exemption, so nothing is taxed (ITD calculator: 0).
+            ("Tax Computation.Tax on STCG (Section 111A)", 0),
+            ("Tax Computation.Tax on LTCG (Section 112A)", 0),
+            ("Tax Computation.Tax on LTCG (Non-Equity)", 0),
+            ("Tax Computation.Total Tax Liability", 0),
+        ],
+    },
+    {
+        "name": "Test 36 — Old-regime 87A rebate covers s.112 tax, not s.112A",
+        "input": "test36_old_regime_87a_on_s112_tax.json",
+        "checks": [
+            # 24,500 of 112A gains left after the exemption; the 5,000 s.112 tax
+            # is rebated (ITD calculator: 3,184).
+            ("Tax Computation.Tax on LTCG (Section 112A)", 3062.5),
+            ("Tax Computation.Tax on LTCG (Non-Equity)", 5000),
+            ("Tax Computation.Less: Rebate under Section 87A", 5000),
+            ("Tax Computation.Total Tax Liability", 3185),
+        ],
+    },
 ]
 
 

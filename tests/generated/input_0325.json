@@ -184,17 +184,17 @@
       "Tax at Slab Rates": 0.0,
       "Tax on STCG (Section 111A)": 0.0,
       "Tax on STCG (Other)": 0.0,
-      "Tax on LTCG (Section 112A)": 9312.5,
-      "Tax on LTCG (Non-Equity)": 11250.0,
+      "Tax on LTCG (Section 112A)": 0.0,
+      "Tax on LTCG (Non-Equity)": 0.0,
       "Tax on LTCG (Other)": 0.0,
-      "Total Tax Before Rebate": 20562.5,
+      "Total Tax Before Rebate": 0.0,
       "Less: Rebate under Section 87A": 0.0,
-      "Tax After Rebate": 20562.5,
+      "Tax After Rebate": 0.0,
       "Surcharge": 0.0,
-      "Health and Education Cess": 822.5,
-      "Total Tax Liability": 21385.0,
+      "Health and Education Cess": 0.0,
+      "Total Tax Liability": 0.0,
       "Less: TDS": 14280.5,
-      "Net Tax Payable / Refund": 7104.5
+      "Net Tax Payable / Refund": -14280.5
     }
   }
 }

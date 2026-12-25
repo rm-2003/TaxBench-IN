@@ -5,7 +5,7 @@ complete Indian income tax return (FY 2025-26 / AY 2026-27, old and new regimes)
 
 - **AY2026-Bench**: 569 synthetic taxpayer profiles across 10 archetypes, generated with
   pairwise covering arrays over 19 tax parameters.
-- **Ground truth** from a rule-based Python tax engine, covered by 36 unit tests and
+- **Ground truth** from a rule-based Python tax engine, covered by 38 unit tests and
   spot-checked against the Income Tax Department's online calculator.
 - **Field-level scoring**: 35 output fields, each correct only if within ₹0.01 of the answer key.
 - **Three methods**: zero-shot (answer the JSON directly), script (write and run Python),
@@ -17,12 +17,12 @@ Field-level accuracy (%) on all 569 cases; in brackets, cases with all 35 fields
 
 | Model | Zero-shot | Script | Tool-call |
 |---|---|---|---|
-| Kimi K3.1 Pro | **77.8** (63) | **77.6** (69) | **78.0** (62) |
-| Nemotron 3 Ultra 550B-A55B | 63.0 (2) | 64.9 (5) | 59.4 (3)² |
-| Mistral Large 4 | 58.9 (3) | 61.7 (4)¹ | 59.4 (3) |
-| GPT-OSS 120B | 52.1 (0) | 50.0 (0) | 44.1 (1) |
-| MiniMax M3.1 Flash | 49.2 (4) | 49.2 (1) | 49.7 (1) |
-| DeepSeek-R1-Distill-Llama-70B | 37.5 (0) | 38.4 (0) | 34.0 (0) |
+| Kimi K3.1 Pro | **78.0** (68) | **77.8** (72) | **78.1** (66) |
+| Nemotron 3 Ultra 550B-A55B | 63.4 (2) | 65.3 (5) | 59.8 (3)² |
+| Mistral Large 4 | 59.1 (3) | 61.9 (5)¹ | 59.7 (3) |
+| GPT-OSS 120B | 52.4 (0) | 50.3 (0) | 44.4 (1) |
+| MiniMax M3.1 Flash | 49.5 (4) | 49.7 (1) | 49.9 (2) |
+| DeepSeek-R1-Distill-Llama-70B | 37.9 (0) | 38.8 (0) | 34.4 (0) |
 
 ¹ 568 cases: one request never returned a response.
 ² 244 cases via OpenRouter and 325 via NVIDIA NIM, same model and prompts; the CSVs list the
@@ -67,7 +67,7 @@ The stored checkpoints contain every model answer, so all reported numbers can b
 offline:
 
 ```bash
-python3 calculator_tests/run_tests.py     # 36 engine unit tests
+python3 calculator_tests/run_tests.py     # 38 engine unit tests
 python3 tests/run_generated_tests.py      # 569 answer keys match the engine
 python3 tests/check_invariants.py         # answer-key consistency checks
 python3 tests/rescore.py                  # rebuild every CSV in tests/evaluation_results/

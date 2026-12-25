@@ -169,19 +169,19 @@
     "Total Taxable Income": 134000.0,
     "Tax Computation": {
       "Tax at Slab Rates": 0.0,
-      "Tax on STCG (Section 111A)": 6000.0,
+      "Tax on STCG (Section 111A)": 0.0,
       "Tax on STCG (Other)": 0.0,
       "Tax on LTCG (Section 112A)": 0.0,
       "Tax on LTCG (Non-Equity)": 0.0,
       "Tax on LTCG (Other)": 0.0,
-      "Total Tax Before Rebate": 6000.0,
+      "Total Tax Before Rebate": 0.0,
       "Less: Rebate under Section 87A": 0.0,
-      "Tax After Rebate": 6000.0,
+      "Tax After Rebate": 0.0,
       "Surcharge": 0.0,
-      "Health and Education Cess": 240.0,
-      "Total Tax Liability": 6240.0,
+      "Health and Education Cess": 0.0,
+      "Total Tax Liability": 0.0,
       "Less: TDS": 10000,
-      "Net Tax Payable / Refund": -3760.0
+      "Net Tax Payable / Refund": -10000.0
     }
   }
 }

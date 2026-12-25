@@ -24,6 +24,13 @@ the cases whose answer key changed.
 | Surcharge marginal relief | Tax at the threshold computed as if all income were slab income | Threshold tax keeps the actual special-rate income | 129 |
 | s.80G(4) qualifying limit | Not implemented | 10% of adjusted GTI for "with qualifying limit" donations | 0 (not in dataset) |
 | s.80CCD(1B) | When 80C filled the ₹1,50,000 80CCE cap, NPS self-contribution was squeezed out of 80CCD(1) and lost | The part with no room under 80CCE is claimed under 80CCD(1B), up to ₹50,000 | 243 |
+| Provisos to s.111A(1), s.112A(2), s.112(1) | When normal income was below the basic exemption, special-rate gains were still taxed in full | The unused exemption reduces those gains (s.112A gains only above ₹1,25,000) | 40 (all P06) |
+| Old-regime s.87A rebate | Applied to slab tax only | Also covers s.111A and s.112 tax, never s.112A tax (s.112A(6)) | 7 (within the 40) |
+
+The last two rows were found by entering cases into the Income Tax Department's calculator:
+the engine now matches it on input_0294 and input_0331 (₹0), input_0298 (₹3,184) and
+input_0320 (₹18,784), to within ₹1 of rounding. Every model gained 0.1–0.5 points; Kimi
+K3.1 Pro's fully correct returns rose from 63/69/62 to 68/72/66.
 
 The statutory-audit corrections (s.112A(2) through s.80G(4)) were applied in one pass that
 changed 208 cases in total.

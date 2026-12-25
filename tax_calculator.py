@@ -658,21 +658,34 @@ def calculate(inp: dict) -> dict:
     rebate_threshold = NEW_REGIME_REBATE_87A_THRESHOLD if regime == "new" else OLD_REGIME_REBATE_87A_THRESHOLD
     rebate_max       = NEW_REGIME_REBATE_87A_MAX if regime == "new" else OLD_REGIME_REBATE_87A_MAX
 
+    # Provisos to s.111A(1), s.112A(2) and s.112(1): for a resident individual whose
+    # normal income is below the basic exemption, the unused exemption reduces the
+    # special-rate gains (s.112A gains only above the 1,25,000 relief).
+    shortfall      = max(0.0, slab_rates[0][0] - normal_income)
+    absorb_111A    = min(shortfall, stcg_111A)
+    shortfall     -= absorb_111A
+    absorb_112A    = min(shortfall, max(0.0, ltcg_112A - LTCG_112A_EXEMPT))
+    shortfall     -= absorb_112A
+    absorb_noneq   = min(shortfall, ltcg_noneq_12)
+
     tax_slab       = compute_slab_tax(normal_income, slab_rates)
-    tax_stcg_111A  = stcg_111A * STCG_111A_RATE
+    tax_stcg_111A  = (stcg_111A - absorb_111A) * STCG_111A_RATE
     tax_stcg_other = 0.0
-    tax_ltcg_112A  = max(0.0, ltcg_112A - LTCG_112A_EXEMPT) * LTCG_112A_RATE
+    tax_ltcg_112A  = (max(0.0, ltcg_112A - LTCG_112A_EXEMPT) - absorb_112A) * LTCG_112A_RATE
     # The 1,25,000 relief in s.112A(2) attaches to "such long-term capital gains" -- the
     # s.112A(1) ones, i.e. equity shares and equity-oriented units with STT paid.
-    tax_ltcg_noneq_12 = ltcg_noneq_12 * LTCG_112A_RATE
+    tax_ltcg_noneq_12 = (ltcg_noneq_12 - absorb_noneq) * LTCG_112A_RATE
     tax_ltcg_other_20  = 0.0
 
     total_before_rebate = tax_slab + tax_stcg_111A + tax_ltcg_112A + tax_ltcg_noneq_12
 
-    # Section 87A rebate — applies only to slab tax, not special-rate taxes
-    # New regime: marginal relief when income > threshold
-    # Old regime: simple rebate, no marginal relief
-    if total_taxable <= rebate_threshold:
+    # Section 87A rebate
+    # New regime: against slab tax only, with marginal relief when income > threshold
+    # Old regime: simple rebate, no marginal relief; it also covers s.111A and s.112 tax,
+    # but never s.112A tax (s.112A(6))
+    if total_taxable <= rebate_threshold and regime == "old":
+        rebate_87A = min(tax_slab + tax_stcg_111A + tax_ltcg_noneq_12, rebate_max)
+    elif total_taxable <= rebate_threshold:
         rebate_87A = min(tax_slab, rebate_max)
     elif regime == "new":
         income_above_threshold = max(0.0, normal_income - rebate_threshold)
