@@ -115,3 +115,37 @@ answers. To change only the answer key after an engine fix, recompute `_expected
 Regeneration reproduces every stored input except `TDS` in 320 cases. TDS is set from the
 engine's liability at generation time, and the stored values were kept fixed when the engine
 was later corrected (see `CHANGELOG.md`), so the inputs the models saw never changed.
+
+## How the answer keys are validated
+ 
+The benchmark's answer keys are checked in three ways.
+ 
+1. **Unit tests.** 38 hand-written cases, each targeting one provision (HRA, LTA, 80C/80CCE,
+   80D, 80TTB, 87A marginal relief, surcharge marginal relief, equity and debt mutual funds,
+   grandfathering, set-off of losses, and others).
+2. **Invariants.** `check_invariants.py` checks accounting identities and monotonicity on
+   every case, without using any external reference.
+3. **The Income Tax Department's calculator.** Every case was entered into the official
+   Income and Tax Calculator (Income Tax Act 1961, AY 2026-27) through browser automation,
+   using the engine's income-by-head figures and deductions. Its taxable income and total
+   tax were then compared with the answer key:
+ 
+   | result | cases |
+   |---|---|
+   | agree within ₹1 | 506 |
+   | differ only by paise rounding (tax within ₹2.15; taxable income identical) | 52 |
+   | calculator caps 80G at 10% of income; the benchmark's donations are fully deductible (all P06) | 11 |
+   | other disagreements | **0** |
+ 
+   The calculator drops paise at each step, while the engine keeps them; the rounding cases
+   are all high-income surcharge cases (P02, P05, P08). Nine of the 80G cases were entered
+   again with the donation in the uncapped 80E box, so that the calculator's taxable income
+   matched the answer key; all nine then agreed exactly, including `input_0321`, the only
+   one that owes tax (`validation/itd_80g_via_80e.csv`). The other two, `input_0347` and
+   `input_0350`, owe no tax by either figure. So, apart from paise rounding, the
+   calculator agrees with every answer key on taxable income and total tax.
+ 
+   This check covers the **tax stage** (slabs, special rates, rebate, surcharge, cess, age
+   slabs). It does not cover the steps that produce income by head (HRA and LTA exemptions,
+   salary construction, capital-gains classification, loss set-off). The unit tests cover
+   those.

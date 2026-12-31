@@ -1,0 +1,10 @@
+Case,ITD Taxable Income,ITD Total Tax,Key Taxable Income,Key Total Tax,Note
+input_0308,123500,0,123500,0,80G amount entered in the 80E box (no cap) so the calculator does not apply the 10% 80G limit
+input_0319,300000,0,300000,0,same
+input_0321,518000,18590,518000,18590,same
+input_0325,332500,0,332500,0,same
+input_0335,223000,0,223000,0,same
+input_0338,153000,0,153000,0,same
+input_0339,133000,0,133000,0,same
+input_0342,134000,0,134000,0,same
+input_0344,204000,0,204000,0,same
